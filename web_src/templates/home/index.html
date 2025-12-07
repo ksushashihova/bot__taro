@@ -1,0 +1,57 @@
+
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Ruslan+Display&display=swap" rel="stylesheet">
+
+  <title>Найди черных котов</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="/static/home.css" />
+  <link rel="preload" href="/data/ball_red.png" as="image">
+  <link rel="preload" href="/data/bg_final.png" as="image">
+  <link rel="preload" href="/data/background_for_blur.jpg?v=2" as="image">
+  <link rel="preload" href="/data/cat_pink.png" as="image">
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+  
+<body>
+  <div class="intro" id="intro">
+    <!-- замени /data/intro.mp4 на свой путь -->
+    <video id="introVideo" src="/data/video.mp4"
+           muted autoplay loop playsinline preload="auto"></video>
+    <!-- временная кнопка, потом заменишь на свою картинку -->
+    <button class="start-btn" id="startBtn">Старт</button>
+    <button class="sound-btn" id="soundBtn" type="button" aria-pressed="false">
+      🔇 Включить звук
+    </button>
+  </div>
+
+  <!-- СЦЕНА ИГРЫ (изначально скрыта, пока идёт видео) -->
+  <div class="scene hidden" id="scene">
+    <img src="/data/bg_with_witch.png" class="main-bg" alt="Фон" />
+
+    <!-- МАГИЧЕСКИЙ ШАР -->
+    <img src="/data/ball_blue.png" class="magic-ball-btn" alt="Шар" />
+
+    <img src="/data/bg_final.png" class="final-bg hidden" alt="Финал" />
+
+    <!-- КОТЫ — по умолчанию скрыты -->
+    <img src="/data/cat_black.png" class="cat-btn hidden" style="top: 33%; left: 10%;" alt="">
+    <img src="/data/cat_black.png" class="cat-btn hidden" style="top: 75%; left: 5%;"  alt="">
+    <img src="/data/cat_black.png" class="cat-btn hidden" style="top: 75%; left: 70%;" alt="">
+    <img src="/data/cat_black.png" class="cat-btn hidden" style="top: 24%; left: 78%;" alt="">
+    <img src="/data/cat_black.png" class="cat-btn hidden" style="top: 15%; left: 0%;"  alt="">
+
+    <button id="continue-cat-btn" class="win-label hidden" type="button" aria-label="Поздравление">
+      <img src="/data/your_image.png" alt="Поздравление" class="win-label">
+    </button>
+  </div>
+  <script src="/static/home.js"></script>
+</body>
+
+
+</html>

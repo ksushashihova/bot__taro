@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% block styles %}
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:wght@300;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/profile.css">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+{% endblock styles %}
+
+{% block content %}
+<div class="profile-edit-block">
+    {% if partner_photo_url %}
+      <div style="text-align:center; margin-bottom: 20px;">
+        <img src="{{ partner_photo_url }}" alt="Фото партнёра" style="max-width: 200px; max-height: 200px; border-radius: 10px; object-fit: cover;">
+      </div>
+    {% endif %}
+    {% if partner_photo_file_id %}
+      <div class="partner-photo" style="text-align:center; margin-bottom: 20px;">
+        <img 
+          src="https://api.telegram.org/file/bot{{ bot_token }}/{{ partner_photo_file_id }}" 
+          alt="Фото партнёра" 
+          style="max-width: 200px; max-height: 200px; border-radius: 10px; object-fit: cover;"
+        >
+      </div>
+    {% endif %}
+
+    <h2>Данные второй половинки</h2>
+    <form id="partner-form">
+      <div class="profile-form-row">
+        <label>Имя:</label>
+        <input type="text" name="name" value="{{ partner.name if partner else '' }}" required>
+      </div>
+      <div class="profile-form-row">
+        <label>День рождения:</label>
+        <input type="number" name="birth_day" min="1" max="31" value="{{ partner.birth_day if partner else '' }}" required>
+      </div>
+      <div class="profile-form-row">
+        <label>Месяц рождения:</label>
+        <input type="number" name="birth_month" min="1" max="12" value="{{ partner.birth_month if partner else '' }}" required>
+      </div>
+      <div class="profile-form-row">
+        <label>Год рождения:</label>
+        <input type="number" name="birth_year" min="1900" max="2100" value="{{ partner.birth_year if partner else '' }}" required>
+      </div>
+      <div class="profile-form-actions">
+        <button type="submit" class="save-btn">Сохранить</button>
+      </div>
+    </form>
+
+    <div id="save-success" style="display:none; color:#eb6297; margin-top:10px; text-align:center;">
+      ❤️ Данные сохранены!
+    </div>
+</div>
+{% endblock content %}
+
+{% block scripts %}
+<script>
+  const tg_web = window.Telegram?.WebApp;
+  const USER_ID = {{ user_id | tojson }};
+  const form = document.getElementById('partner-form');
+  const saveSuccess = document.getElementById('save-success');
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    const formData = new FormData(form);
+    const data = Object.fromEntries(formData.entries());
+
+    try {
+      const response = await fetch(`/partner/save/${USER_ID}`, {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify(data)
+      });
+
+      if (response.ok) {
+        saveSuccess.style.display = 'block';
+        setTimeout(() => {
+          saveSuccess.style.display = 'none';
+          if (tg_web && typeof tg_web.sendData === "function") {
+            tg_web.sendData(JSON.stringify({ action: "partner_saved" }));
+            setTimeout(() => {
+              if (typeof tg_web.close === "function") {
+                tg_web.close();
+              }
+            }, 200);
+          }
+        }, 1200);
+      } else if (response.status === 400) {
+        // обработка ошибки 400, если нужна
+      } else {
+        alert('Ошибка при сохранении данных.');
+      }
+    } catch (err) {
+      alert('Ошибка сети.');
+      console.error(err);
+    }
+  });
+</script>
+{% endblock scripts %}

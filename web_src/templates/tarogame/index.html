@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block styles %}
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:wght@300;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/taro.css">
+{% endblock styles %}
+
+{% block content %}
+<div class="cards-block">
+    <div class="header-bar">
+        <h3>Выберите карту</h3>
+    </div>
+    <div class="card-container">
+        {% for card in cards %}
+        <div class="card-with-title">
+            <div class="card" data-id="{{card.id}}">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <img src="/data/taro/background_card.png" alt="Рубашка карты">
+                    </div>
+                    <div class="card-back">
+                        <img src="/data/{{card.photo}}" alt="{{card.name}}">
+                    </div>
+                </div>
+            </div>
+            <div class="card-title">{{card.name}}</div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+<div class="selected-view" style="display: none;"></div>
+{% endblock content %}
+
+{% block scripts %}
+<script type="text/javascript" src="/static/taro.js"></script>
+{% endblock scripts %}

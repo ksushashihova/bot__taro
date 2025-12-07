@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block styles %}
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:wght@300;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/profile.css">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+{% endblock styles %}
+
+{% block content %}
+<div class="profile-edit-block">
+    <form method="post" class="profile-form">
+        <div class="profile-form-row">
+            <label>Имя:</label>
+            <input type="text" name="user_name" value="{{ profile.user_name or '' }}" required>
+        </div>
+        <div class="profile-form-row">
+            <label>Дата рождения:</label>
+            <input type="number" name="birth_day" placeholder="день" value="{{ profile.birth_day or '' }}" min="1" max="31" required>
+            <input type="number" name="birth_month" placeholder="месяц" value="{{ profile.birth_month or '' }}" min="1" max="12" required>
+            <input type="number" name="birth_year" placeholder="год" value="{{ profile.birth_year or '' }}" min="1900" max="2025" required>
+        </div>
+        <div class="profile-form-row">
+            <label>Время рождения:</label>
+            <input type="number" name="birth_hour" placeholder="час" value="{{ profile.birth_hour or '' }}" min="0" max="23">
+            <input type="number" name="birth_minute" placeholder="мин" value="{{ profile.birth_minute or '' }}" min="0" max="59">
+        </div>
+        <div class="profile-form-row">
+            <label>Город:</label>
+            <input type="text" name="city" value="{{ profile.city or '' }}">
+        </div>
+        <div class="profile-form-actions">
+            <button type="button" class="save-btn">Сохранить</button>
+        </div>
+        <div id="save-success" style="display:none; color:#eb6297; margin-top:10px; text-align:center;">
+          ❤️ Профиль сохранён!
+        </div>
+    </form>
+</div>
+{% endblock content %}
+
+{% block scripts %}
+<script>
+  const tg_web = window.Telegram.WebApp;
+  const USER_ID = {{ profile.user_id | tojson }};
+
+  async function saveProfile() {
+    const profileData = {
+      user_name: document.querySelector('input[name="user_name"]').value,
+      birth_day: parseInt(document.querySelector('input[name="birth_day"]').value) || null,
+      birth_month: parseInt(document.querySelector('input[name="birth_month"]').value) || null,
+      birth_year: parseInt(document.querySelector('input[name="birth_year"]').value) || null,
+      birth_hour: parseInt(document.querySelector('input[name="birth_hour"]').value) || null,
+      birth_minute: parseInt(document.querySelector('input[name="birth_minute"]').value) || null,
+      city: document.querySelector('input[name="city"]').value.trim(),
+    };
+
+    try {
+      const response = await fetch(`/webapp/profile/${USER_ID}`, {
+        method: 'POST',
+        headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+        body: new URLSearchParams(profileData)
+        });
+
+      if (response.ok) {
+        document.getElementById('save-success').style.display = 'block'; // показать сообщение
+        setTimeout(() => {
+          if (tg_web && typeof tg_web.sendData === "function") {
+            tg_web.sendData(JSON.stringify({ action: "profile_saved" }));
+            tg_web.close();
+            
+          }
+        }, 1200);
+      } else {
+        alert('Ошибка сохранения профиля');
+      }
+    } catch (error) {
+      alert('Ошибка сети');
+      console.error(error);
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    document.querySelector('.save-btn').addEventListener('click', saveProfile);
+  });
+</script>
+{% endblock scripts %}

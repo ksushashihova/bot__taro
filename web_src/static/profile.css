@@ -1,0 +1,99 @@
+.profile-edit-block {
+    max-width: 420px;
+    margin: 30px auto 0 auto;
+    padding: 28px 22px 22px 22px;
+    background: #211f25;
+    color: #fc82e7bb;
+    border-radius: 18px;
+    box-shadow: 0 2px 18px #fc82e7bb;
+}
+.profile-form-row {
+    margin-bottom: 18px;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+.profile-form-row label {
+    flex: 0 0 110px;
+}
+.profile-form-row input {
+    padding: 6px 10px;
+    border-radius: 10px;
+    border: none;
+    font-size: 1.01rem;
+}
+.profile-form-actions {
+    text-align: center; /* Центрируем кнопку */
+    margin-top: 12px; /* Добавим небольшой отступ сверху */
+}
+.save-btn {
+    padding: 10px 36px;
+    font-family: 'Cormorant', sans-serif;
+    border: none;
+    border-radius: 12px;
+    background: #fc82e7bb;
+    font-weight: 400;
+    font-size: 1.08rem;
+    color: #fff;
+    cursor: pointer;
+    transition: background .2s;
+    display: inline-block; /* для корректного центрирования */
+}
+.save-btn:hover { 
+    background: #eb6297; 
+}
+.natal-link {
+    background: #fc82e7bb;
+    color: #fff;
+    padding: 12px 28px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-size: 1.07rem;
+    display: inline-block;
+}
+.natal-link:hover { 
+    background: #eb6297; 
+}
+.profile-save-success {
+    margin-top: 18px;
+    color: #eb6297;
+    font-size: 1.01rem;
+    text-align: right;
+}
+.profile-links {
+    margin-top: 26px;
+    text-align: center;
+}
+body {
+    background: url("/data/your-bg.png") center/cover no-repeat #18171b;
+    font-family: 'Cormorant', sans-serif;
+    min-height: 100vh;
+}
+
+/* Мобильная версия для профиля */
+@media (max-width: 700px) {
+    .profile-edit-block {
+        max-width: 90vw; /* почти на всю ширину */
+        padding: 16px 12px;
+        margin: 20px auto;
+    }
+    .profile-form-row label {
+        flex: 0 0 90px; /* уменьшаем ширину лейбла */
+        font-size: 0.9rem;
+    }
+    .profile-form-row input {
+        flex-grow: 1;
+        min-width: 0;
+    }
+}
+
+@media (max-width: 400px) {
+    .profile-edit-block {
+        max-width: 95vw;
+        padding: 12px 10px;
+    }
+    .profile-form-row label {
+        flex: 0 0 80px;
+        font-size: 0.85rem;
+    }
+}

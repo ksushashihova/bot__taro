@@ -1,0 +1,200 @@
+.natal-block {
+    max-width: 420px;
+    margin: 20px auto;
+    padding: 20px;
+    font-family: 'Cormorant', serif;
+}
+.profile-short {
+    max-width: 400px;
+    margin: 20px auto 20px;
+    padding: 20px 25px;
+    background: #211f25;
+    color: #fc82e7bb;
+    border-radius: 18px;
+    box-shadow: 0 2px 18px #fc82e7bb;
+    font-family: 'Cormorant', serif;
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+.profile-short div {
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    color: #d295ca;
+}
+
+.profile-short div > span.label {
+    flex: 0 0 130px;
+    font-weight: 500;
+}
+
+.profile-short b {
+    background: #fff;
+    color: #000;
+    padding: 4px 8px;        /* уменьшили отступы */
+    border-radius: 6px;      /* чуть меньше скругление */
+    display: inline-block;
+    flex-grow: 1;
+    max-width: 100%;
+    box-sizing: border-box;
+    font-weight: 700;        /* полегче шрифт */
+    font-family: 'Cormorant', serif;
+    font-size: 0.95rem;      /* чуть меньше размер */
+    line-height: 1.3;
+}
+.profile-short b {
+    background: #fff;
+    color: #000;
+    padding: 4px 8px;        /* уменьшили отступы */
+    border-radius: 6px;      /* чуть меньше скругление */
+    display: inline-block;
+    flex-grow: 1;
+    max-width: 100%;
+    box-sizing: border-box;
+    font-weight: 700;        /* полегче шрифт */
+    font-family: 'Cormorant', serif;
+    font-size: 0.95rem;      /* чуть меньше размер */
+    line-height: 1.3;
+}
+.profile-short-title {
+    text-align: center;
+    font-size: 1.3rem;       /* чуть меньше */
+    font-weight: 500; 
+    color: #fc82e7bb;
+    margin-bottom: 20px;
+    font-family: 'Cormorant', serif;
+    user-select: none;
+
+    /* Подсветка */
+    text-shadow:
+       0 0 6px rgba(252, 130, 231, 0.8),
+       0 0 12px rgba(252, 130, 231, 0.6),
+       0 0 18px rgba(252, 130, 231, 0.4);
+
+    /* Сдвиг правее */
+    padding-left: 10px; /* или больше, подбери по вкусу */
+}
+
+
+
+.natal-result {
+    font-size: 1.15rem; /* увеличенный размер шрифта */
+    line-height: 1.6;
+    background: #f8f4fa;
+    color: #18171b;
+    min-height: 140px;
+    padding: 20px;
+    border-radius: 16px;
+    margin-bottom: 22px;
+    position: relative;
+    overflow-y: auto; /* если текста много, появляется скролл */
+}
+
+.natal-loader {
+    font-size: 1.13rem;
+    color: #b77ea9;
+    text-align: center;
+    margin: 50px 0;
+    animation: pulse 1.4s infinite;
+}
+@keyframes pulse {
+    0% { opacity: .5; }
+    50% { opacity: 1; }
+    100% { opacity: .5; }
+}
+.unlock-block {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+}
+.unlock-btn {
+    padding: 15px 36px;
+    font-size: 1.12rem;
+    background: #c3838c;
+    color: #fff;
+    border: none;
+    border-radius: 18px;
+    cursor: pointer;
+    box-shadow: 0 2px 18px #fc82e7bb;
+    transition: background .2s;
+}
+.unlock-btn:hover { background: #fc82e7; }
+
+body {
+    background: url("/data/your-bg.png?v=3") center/cover no-repeat #18171b !important;
+    font-family: 'Cormorant', sans-serif;
+    min-height: 100vh;
+    height: 100vh; 
+}
+html {
+    min-height: 100vh;
+    height: 100vh;
+}
+.close-btn {
+    padding: 10px 36px;
+    font-family: 'Cormorant', sans-serif;
+    border: none;
+    border-radius: 10px;
+    background: #fc82e7bb;
+    font-weight: 400;
+    font-size: 1.08rem;
+    color: #fff;
+    cursor: pointer;
+    transition: background .2s;
+    display: inline-block;
+    margin-top: -27px;
+    text-align: center;
+
+}
+.profile-form-actions {
+    text-align: center;
+    margin-top: 0px;
+}
+.close-btn:hover { 
+    background: #eb6297; 
+}
+
+
+/* Адаптация для мобилок */
+@media (max-width: 700px) {
+    .natal-block {
+        max-width: 90vw;  /* почти во всю ширину */
+        padding: 12px 10px;
+        margin: 15px auto;
+    }
+    .profile-short {
+        max-width: 90vw;
+        padding: 12px 15px;
+        margin: 15px auto 15px;
+    }
+    .profile-short div > span.label {
+        flex: 0 0 100px; /* сужаем лейблы */
+        font-size: 0.9rem;
+    }
+    .profile-short b {
+        font-size: 0.9rem;
+        padding: 3px 6px;
+    }
+}
+
+@media (max-width: 400px) {
+    .natal-block {
+        max-width: 95vw;
+        padding: 10px 8px;
+        margin: 12px auto;
+    }
+    .profile-short {
+        max-width: 95vw;
+        padding: 8px 10px;
+        margin: 12px auto 12px;
+    }
+    .profile-short div > span.label {
+        flex: 0 0 80px;
+        font-size: 0.85rem;
+    }
+    .profile-short b {
+        font-size: 0.85rem;
+        padding: 2px 5px;
+    }
+}

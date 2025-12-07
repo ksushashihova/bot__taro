@@ -1,0 +1,3 @@
+migration/versions/*
+*.log
+__pycache__

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  
+  <meta charset="UTF-8">
+  <title>Выбор карт</title>
+  <!-- Телеграм-SDK для Web App -->
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    .card {
+      display: inline-block;
+      width: 100px; height: 150px;
+      margin: 10px;
+      background: #ccc;
+      line-height: 150px;
+      text-align: center;
+      font-size: 24px;
+      cursor: pointer;
+    }
+    .selected {
+      border: 4px solid red;
+    }
+  </style>
+</head>
+<body>
+  <h3>Выберите 1 карту</h3>
+  <div id="cards">
+    <div class="card" data-id="1">❓</div>
+    <div class="card" data-id="2">❓</div>
+    <div class="card" data-id="3">❓</div>
+    <div class="card" data-id="4">❓</div>
+    <div class="card" data-id="5">❓</div>
+    <div class="card" data-id="6">❓</div>
+  </div>
+
+  <script>
+    const tg = window.Telegram.WebApp;
+    const selected = [];
+
+    document.querySelectorAll('.card').forEach(el => {
+      el.addEventListener('click', () => {
+        const id = +el.dataset.id;
+        if (!selected.includes(id) && selected.length < 1) {
+          selected.push(id);
+          el.classList.add('selected');
+        }
+        if (selected.length === 1) {
+          // отправляем выбранные ID боту
+          tg.sendData(JSON.stringify({ cards: selected }));
+        }
+      });
+    });
+  </script>
+</body>
+</html>

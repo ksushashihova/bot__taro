@@ -1,0 +1,83 @@
+
+services:
+  db:
+    image: postgres:17
+    container_name: botaro_tg_db
+    env_file:
+      - .env
+    environment:
+      POSTGRES_USER: ${DATABASE_USER}
+      POSTGRES_PASSWORD: ${DATABASE_PASSWORD}
+      POSTGRES_DB: ${DATABASE_NAME}
+      PGDATA: /var/lib/postgresql/data/pgdata
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DATABASE_USER} -d ${DATABASE_NAME}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    networks:
+      - botaro_network    
+
+  redis:
+    image: redis:7-alpine
+    container_name: redis_cache
+    volumes:
+      - redis_data:/data
+    restart: unless-stopped
+    networks:
+      - botaro_network
+
+  botaro_app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: botaro_tg_bot
+    env_file:
+      - .env
+    depends_on:
+      - db
+      - redis
+    ports:
+      - "8080:8080"
+    volumes:
+      - .:/botaro_app
+      - ./data:/botaro_app/data
+    restart: on-failure
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 512M
+    networks:
+      - botaro_network
+
+  whoami:
+    image: traefik/whoami
+    restart: always
+    networks:
+      - botaro_network
+
+  tuna:
+    image: yuccastream/tuna:latest
+    command: http botaro_app:8080 --subdomain=tarobot
+    restart: always
+    depends_on:
+      - whoami
+    environment:
+      - TUNA_API=${TUNA_API}
+      - TUNA_TOKEN=${TUNA_AUTH_TOKEN}
+    networks:
+      - botaro_network
+
+volumes:
+  postgres_data:
+  redis_data:
+
+networks:
+  botaro_network:
+    driver: bridge 

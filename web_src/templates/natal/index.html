@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+{% block styles %}
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:wght@300;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/natal.css">
+<link rel="preload" href="/data/your-bg.png?v=3" as="image">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+{% endblock styles %}
+
+{% block content %}
+<div class="natal-block">
+    <div class="profile-short">
+        <div class="profile-short-title">Твой личный гороскоп на год</div>
+
+        <div><span class="label">Имя:</span> <b>{{ profile.user_name }}</b></div>
+        <div><span class="label">Дата рождения:</span> <b>{{ profile.birth_day }}.{{ profile.birth_month }}.{{ profile.birth_year }}</b></div>
+        {% if profile.birth_hour is not none and profile.birth_minute is not none %}
+        <div><span class="label">Время:</span> <b>{{ "%02d:%02d"|format(profile.birth_hour, profile.birth_minute) }}</b></div>
+        {% endif %}
+        <div><span class="label">Город:</span> <b>{{ profile.city }}</b></div>
+    </div>
+
+    <div class="natal-result">
+        <div id="natal-loader" class="natal-loader">Считаю твои звёзды…</div>
+        <div id="natal-text" style="display:none;">
+            {{ natal_text|safe }}
+        </div>
+    </div>
+
+    <div class="profile-form-actions">
+        <button type="button" class="close-btn" id="close-btn">Закрыть</button>
+    </div>
+</div>
+{% endblock content %}
+
+{% block scripts %}
+
+<script>
+document.addEventListener('DOMContentLoaded', async () => {
+  // Сообщаем Телеге, что WebApp готов (важно для некоторых клиентов)
+  try { window.Telegram?.WebApp?.ready(); } catch (e) {}
+
+  const loader = document.getElementById('natal-loader');
+  const natalText = document.getElementById('natal-text');
+  const tg_web = window.Telegram?.WebApp;
+
+  const hasText = natalText && (natalText.textContent || '').trim().length > 0;
+  if (!hasText) {
+    loader.style.display = 'block';
+    natalText.style.display = 'none';
+
+    try {
+      const url = (window.location.pathname.replace(/\/+$/,'') + '/generate');
+      const resp = await fetch(url, { method: 'POST', headers: { 'Accept': 'application/json' } });
+
+      // Ветка не-2xx
+      if (!resp.ok) {
+        const raw = await resp.text().catch(() => '');
+        console.error('Generate failed', resp.status, raw);
+
+        if (resp.status === 402) {
+          natalText.innerHTML = '😢 Кончились лимиты на натальную карту.';
+          // 👉 сообщаем боту и закрываем WebApp
+          try { tg_web?.sendData && tg_web.sendData(JSON.stringify({ action: "natal_no_limit" })); } catch(e) {}
+          try { tg_web?.close && tg_web.close(); } catch(e) {}
+          return; // дальше не продолжаем
+        }
+
+        natalText.innerHTML = '⚠️ Ошибка: ' + resp.status + '<br>' + (raw?.slice(0, 300) || '');
+      } else {
+        // Пытаемся распарсить JSON
+        let data = {};
+        try { data = await resp.json(); }
+        catch (e) {
+          const raw = await resp.text().catch(() => '');
+          console.error('JSON parse error', raw);
+          throw new Error('bad_json');
+        }
+
+        if (data.success) {
+          natalText.innerHTML = (data.text || '').replace(/\n/g, '<br>');
+        } else if (data.error === 'no_limit') {
+          natalText.innerHTML = '😢 Кончились лимиты на натальную карту.';
+          // 👉 сообщаем боту и закрываем WebApp
+          try { tg_web?.sendData && tg_web.sendData(JSON.stringify({ action: "natal_no_limit" })); } catch(e) {}
+          try { tg_web?.close && tg_web.close(); } catch(e) {}
+          return;
+        } else {
+          natalText.innerHTML = '⚠️ Не удалось сформировать карту. Попробуй ещё раз.';
+        }
+      }
+    } catch (e) {
+      console.error(e);
+      natalText.innerHTML = '⚠️ Ошибка сети. Попробуй ещё раз.';
+    } finally {
+      loader.style.display = 'none';
+      natalText.style.display = 'block';
+    }
+  } else {
+    loader.style.display = 'none';
+    natalText.style.display = 'block';
+  }
+
+  // Кнопка "Закрыть" (как было)
+  const closeBtn = document.getElementById('close-btn');
+  if (closeBtn) {
+    closeBtn.onclick = () => {
+      try { tg_web?.sendData && tg_web.sendData(JSON.stringify({ action: "natal_closed" })); } catch(e) {}
+      try { tg_web?.close && tg_web.close(); } catch(e) {}
+    };
+  }
+});
+</script>
+
+
+
+{% endblock scripts %}

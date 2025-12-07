@@ -1,0 +1,222 @@
+/* ===== Интро-видео поверх всего ===== */
+body {
+  background: #18171b;
+  margin: 0;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Ruslan Display', 'Cormorant Garamond', serif;
+  font-weight: 400;
+}
+
+.intro {
+  position: fixed;
+  inset: 0;
+  background: #000;
+  display: grid;
+  place-items: center;
+  z-index: 9999; /* выше .scene */
+}
+
+.intro video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* заполняет экран красиво */
+  pointer-events: none; /* клики проходят к кнопке */
+}
+
+/* Кнопка/картинка "Старт" поверх видео */
+.start-btn {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transform: translate(-50%, -50%); 
+  padding: 8px 16px;          /* управляем «толщиной»/шириной */
+  border: 0;
+  border-radius: 999px;        /* идеально круглая «пилюля» */
+  background: rgba(252, 130, 231, 0.45);
+  color: rgb(69, 5, 82);
+  cursor: pointer;
+  font-family: 'Ruslan Display', serif;
+  font-weight: 400;
+  font-size: 36px;
+  line-height: 1.1;
+
+  /* PULSE: мягкая анимация мигания */
+  animation: startPulseCenter 1.8s ease-in-out infinite; 
+}
+
+/* PULSE: ключевые кадры — сохраняем translateX(-50%) для центрирования */
+@keyframes startPulseCenter {
+  0%, 100% {
+    transform: translate(-50%, -50%) scale(1);
+    box-shadow: 0 0 0 0 rgba(252,130,231,0);
+    opacity: 0.95;
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.05);
+    box-shadow: 0 0 28px 8px rgba(252,130,231,0.45);
+    opacity: 1;
+  }
+}
+/* при hover/focus — стопаем, чтобы не отвлекало */
+.start-btn:hover,
+.start-btn:focus { animation-play-state: paused; }
+/* уважение к prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .start-btn { animation: none; }
+}
+
+/* если .start-btn — это IMG, убери лишние стили кнопки (не обязательно) */
+.start-btn[alt] {
+  padding: 0;
+  background: none;
+  border-radius: 0;
+}
+
+/* Кнопка звука в правом верхнем углу */
+.sound-btn{
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 10px;
+  background: rgba(252, 130, 231, 0.45);
+  color: rgb(69, 5, 82);
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+  animation: soundPulse 1.6s ease-in-out infinite;
+
+  font-family: 'Ruslan Display', serif;, Georgia, 'Times New Roman', serif;
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 1;
+}
+.sound-btn.on{
+  background: rgba(129, 51, 116, 0.45);
+  color: rgb(69, 5, 82);
+}
+@keyframes soundPulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(252,130,231,0);
+    opacity: 0.95;
+  }
+  50% {
+    transform: scale(1.06);
+    box-shadow: 0 0 18px 6px rgba(252,130,231,0.45);
+    opacity: 1;
+  }
+}
+
+/* уважение к “меньше анимаций” */
+@media (prefers-reduced-motion: reduce) {
+  .sound-btn { animation: none; }
+}
+
+.scene {
+  position: relative;
+  /* Адаптивный контейнер, не превышает оригинал */
+  width: 100vw;
+  height: calc(100vw * 1536 / 1010);
+  max-width: 1010px;
+  max-height: 1536px;
+  background: #18171b;
+  overflow: hidden;
+  margin: 0 auto;
+  box-sizing: border-box;
+  /* Для вертикальных экранов */
+}
+
+@media (max-aspect-ratio: 1010/1536) {
+  .scene {
+    height: 100dvh;                /* было 100vh */
+    width: calc(100dvh * 1010 / 1536);
+    max-width: 1010px;
+    max-height: 1536px;
+  }
+}
+
+.main-bg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  left: 0; top: 0;
+  object-fit: contain;
+  z-index: 1;
+  user-select: none;
+  pointer-events: none;
+}
+
+.final-bg {
+  position: absolute;
+  left: 0; top: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  z-index: 100;
+  display: block;
+  pointer-events: none;
+}
+
+/* Шар */
+.magic-ball-btn {
+  position: absolute;
+  left: 67%;
+  top: 64%;
+  width: 38vw;
+  max-width: 404px;
+  height: auto;
+  max-height: 432px;
+  transform: translate(-50%, -50%);
+  z-index: 10;
+  cursor: pointer;
+  user-select: none;
+  transition: filter 0.25s;
+}
+.magic-ball-btn.red {
+  filter: drop-shadow(0 0 60px #e00000cc) brightness(1.3) saturate(1.3);
+}
+
+/* Коты */
+.cat-btn {
+  position: absolute;
+  width: 15.0%;
+  aspect-ratio: 1/1;
+  z-index: 5;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+  user-select: none;
+}
+.cat-btn.hidden { display: none !important; pointer-events: none !important; }
+
+/* Жёлтая лента — ПОВЕРХ всего! */
+.win-label {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width:85%;
+  max-width: 632px;
+  height: auto;
+  transform: translate(-50%, -50%);
+  z-index: 9999;
+  display: block;
+  cursor: pointer;
+  pointer-events: auto;
+  background: none !important;
+  border: none !important;
+}
+
+.win-label:active { filter: brightness(0.95); }
+
+/* Универсальный класс для скрытия */
+.hidden { display: none !important; }
